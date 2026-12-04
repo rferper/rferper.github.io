@@ -1,0 +1,28 @@
+{{ define "main" }}
+<div class="home stack">
+  <div class="home-top">
+    {{ partial "home/intro.html" . }}
+    <aside class="home-updates stack" aria-labelledby="updates-title">
+      <h2 id="updates-title">Updates</h2>
+      <ul>
+        <li><strong>November 2026 · Course/Stay</strong> — I took part in the <a href="https://iliad-intensive.org/">Iliad Intensive</a> in London, a month-long intensive in-person course on the theory of AI alignment.</li>
+        <li><strong>October 2026 · Preprint</strong> — Our preprint, <a href="https://arxiv.org/abs/2610.20874">“Reconstruction of continuous Archimedean t-norms from their section along an increasing curve”</a>, is now available on arXiv.</li>
+        <li><strong>October 2026 · Course</strong> — I took part in BlueDot Impact’s <a href="https://bluedot.org/courses/technical-ai-safety">Technical AI Safety course</a>, learning about technical AI safety through readings and online discussions with other participants.</li>
+        <li><strong>September 2026 · Publication</strong> — Our paper, <a href="https://lnkd.in/eQCrFr2Z">“Hypernetworks for Dynamic Feature Selection”</a>, was accepted at NeurIPS 2026. <a href="https://lnkd.in/eYk-EKr6">Code</a>.</li>
+        <li><strong>September 2026 · Course</strong> — I took part in BlueDot Impact’s <a href="https://bluedot.org/courses/agi-strategy">AGI Strategy course</a>, learning about AI safety through readings and online discussions with other participants.</li>
+        <li><strong>July 2026 · Poster</strong> — Presented “On a Natural Notion of Entropy and Independence via Fuzzy Relations” at the <a href="https://2026.flins.cc/">FLINS-ISKE 2026</a> joint conference in Sydney.</li>
+      </ul>
+    </aside>
+  </div>
+  {{ partial "home/display-card.html" . }}
+  {{- $paginator := .Paginate (where site.RegularPages "Section" "in" site.MainSections) }}
+  {{- with $paginator.Pages }}
+  <div class="card-list stack">
+    {{- range . }}
+    {{ partial "card.html" . }}
+    {{- end }}
+  </div>
+  {{- end }}
+  {{ partial "pagination.html" (dict "page" . "format" "terse") }}
+</div>
+{{ end }}

@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="stack">
+  {{ partial "page-header.html" . }}
+  {{- with .Content }}
+  <div class="prose album-intro">{{ . }}</div>
+  {{- end }}
+  {{- $paginator := .Paginate .Pages }}
+  {{- with $paginator.Pages }}
+  <div class="album-list stack">
+    {{- range . }}
+    {{ partial "card.html" . }}
+    {{- end }}
+  </div>
+  {{- end }}
+  {{ partial "pagination.html" (dict "page" . "format" "terse") }}
+</div>
+{{ end }}

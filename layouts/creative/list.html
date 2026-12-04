@@ -1,0 +1,36 @@
+{{ define "main" }}
+<div class="stack">
+  {{ partial "page-header.html" . }}
+  <div class="craft-profile">
+    <div class="craft-identity">
+      {{- with resources.Get "images/pelushies.png" }}
+      <div class="craft-avatar">
+        <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="My original illustrated portrait with dark hair and green eyes.">
+      </div>
+      {{- end }}
+      {{- with resources.Get "images/pelushies-logo-fabric.png" }}
+        {{- $label := .Resize "480x webp q90" }}
+      <img class="craft-logo" src="{{ $label.RelPermalink }}" width="88" height="{{ div (mul 88 $label.Height) $label.Width }}" style="width:88px;max-width:none;flex:none;margin-inline:auto" alt="Pelushies bunny logo on a fabric-style label.">
+      {{- end }}
+    </div>
+    <div class="stack">
+      <p>I share my crafts under the name <strong>Pelushies</strong>. You can find me on Instagram or get in touch by email:</p>
+      <a href="https://www.instagram.com/pelushies/" target="_blank" rel="me noopener" aria-label="Pelushies on Instagram (opens in a new tab)">{{ partial "icon.html" "instagram" }} @pelushies</a>
+      <a href="mailto:pelushies@gmail.com">{{ partial "icon.html" "mail" }} pelushies@gmail.com</a>
+    </div>
+  </div>
+  {{- with .Content }}
+  <div class="prose">{{ . }}</div>
+  {{- end }}
+  {{- /* The section's pages and subsections, newest first */}}
+  {{- $paginator := .Paginate .Pages.Reverse }}
+  {{- with $paginator.Pages }}
+  <div class="craft-grid">
+    {{- range . }}
+    {{ partial "card.html" . }}
+    {{- end }}
+  </div>
+  {{- end }}
+  {{ partial "pagination.html" (dict "page" . "format" "terse") }}
+</div>
+{{ end }}
